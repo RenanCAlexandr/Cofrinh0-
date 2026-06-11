@@ -257,6 +257,7 @@ public class CartaoCreditoRepresentation {
     public static class ParcelaRepresentation {
 
         private Long id;
+        private Long compraId;
         private Integer numeroParcela;
         private BigDecimal valor;
         private LocalDate dtVencimento;
@@ -264,6 +265,7 @@ public class CartaoCreditoRepresentation {
 
         public ParcelaRepresentation(final Parcela parcela) {
             this.id = parcela.getId();
+            this.compraId = parcela.getCompraCartao().getId();
             this.numeroParcela = parcela.getNumeroParcela();
             this.valor = parcela.getValor();
             this.dtVencimento = parcela.getDtVencimento();
@@ -272,6 +274,10 @@ public class CartaoCreditoRepresentation {
 
         public Long getId() {
             return id;
+        }
+
+        public Long getCompraId() {
+            return compraId;
         }
 
         public Integer getNumeroParcela() {

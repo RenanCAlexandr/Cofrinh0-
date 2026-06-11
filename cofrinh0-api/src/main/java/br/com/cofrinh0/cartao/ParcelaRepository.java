@@ -12,6 +12,8 @@ public interface ParcelaRepository extends JpaRepository<Parcela, Long> {
 
     List<Parcela> findByCompraCartaoId(Long compraCartaoId);
 
+    void deleteByCompraCartaoId(Long compraCartaoId);
+
     @Query("SELECT p FROM Parcela p " +
             "WHERE p.compraCartao.cartaoCredito.id = :cartaoId " +
             "AND p.dtVencimento >= :dtInicio " +

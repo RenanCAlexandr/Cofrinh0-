@@ -68,6 +68,15 @@ public class CartaoCreditoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(new CartaoCreditoRepresentation.CompraRepresentation(compra));
     }
 
+    @DeleteMapping("/{cartaoId}/compras/{compraId}")
+    public ResponseEntity<Void> excluirCompra(
+            @PathVariable final Long espacoId,
+            @PathVariable final Long cartaoId,
+            @PathVariable final Long compraId) {
+        cartaoCreditoService.excluirCompra(espacoId, cartaoId, compraId);
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping("/{cartaoId}/faturas")
     public ResponseEntity<CartaoCreditoRepresentation.FaturaRepresentation> buscarFatura(
             @PathVariable final Long espacoId,

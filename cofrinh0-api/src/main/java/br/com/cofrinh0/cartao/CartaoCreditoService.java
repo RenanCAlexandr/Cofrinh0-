@@ -120,6 +120,26 @@ public class CartaoCreditoService {
         return compraSalva;
     }
 
+    @Transactional
+    public void excluirCompra(final Long espacoId, final Long cartaoId, final Long compraId) {
+        espacoFinanceiroService.buscarEspacoDoUsuario(espacoId);
+        final CartaoCredito cartao = buscarCartao(cartaoId);
+        validarCartaoPertenceAoEspaco(cartao, espacoId);
+
+        final CompraCartao compra = compraCartaoRepository.findById(compraId)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Compra não encontrada"));
+
+        if (!compra.getCartaoCredito().getId().equals(cartaoId)) {
+            throw new NegocioException("Compra não pertence ao cartão informado");
+        }
+
+        // Excluir parcelas associadas
+        parcelaRepository.deleteByCompraCartaoId(compraId);
+
+        // Excluir compra
+        compraCartaoRepository.delete(compra);
+    }
+
     @Transactional(readOnly = true)
     public CartaoCreditoRepresentation.FaturaRepresentation buscarFatura(final Long espacoId,
                                                                          final Long cartaoId,
