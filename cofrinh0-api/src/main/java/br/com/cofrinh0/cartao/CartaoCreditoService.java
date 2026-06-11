@@ -83,6 +83,12 @@ public class CartaoCreditoService {
         final CartaoCredito cartao = buscarCartao(cartaoId);
         validarCartaoPertenceAoEspaco(cartao, espacoId);
 
+        // Validar se existem compras/parcelas lançadas
+        final List<CompraCartao> compras = compraCartaoRepository.findByCartaoCreditoId(cartaoId);
+        if (!compras.isEmpty()) {
+            throw new NegocioException("Não é possível excluir um cartão que possui compras e parcelas lançadas. Remova as compras antes de excluir o cartão.");
+        }
+
         cartaoCreditoRepository.delete(cartao);
     }
 

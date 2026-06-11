@@ -12,6 +12,7 @@ br/com/cofrinh0/cartao/ParcelaRepository.class
 br/com/cofrinh0/espacofinanceiro/ConviteController.class
 br/com/cofrinh0/movimentacao/Movimentacao.class
 br/com/cofrinh0/espacofinanceiro/EspacoFinanceiroRepository.class
+br/com/cofrinh0/comum/CorsConfig.class
 br/com/cofrinh0/espacofinanceiro/ParticipanteRepository.class
 br/com/cofrinh0/cartao/QCompraCartao.class
 br/com/cofrinh0/espacofinanceiro/StatusConvite.class
