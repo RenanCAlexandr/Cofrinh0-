@@ -18,6 +18,8 @@ public class CartaoCreditoRepresentation {
     private BigDecimal limite;
     private Integer diaVencimento;
     private Integer diaFechamento;
+    private String bandeira;
+    private Boolean ativo;
 
     public CartaoCreditoRepresentation() {
     }
@@ -28,6 +30,8 @@ public class CartaoCreditoRepresentation {
         this.limite = cartao.getLimite();
         this.diaVencimento = cartao.getDiaVencimento();
         this.diaFechamento = cartao.getDiaFechamento();
+        this.bandeira = cartao.getBandeira();
+        this.ativo = cartao.getAtivo();
     }
 
     public Long getId() {
@@ -50,6 +54,14 @@ public class CartaoCreditoRepresentation {
         return diaFechamento;
     }
 
+    public String getBandeira() {
+        return bandeira;
+    }
+
+    public Boolean getAtivo() {
+        return ativo;
+    }
+
     public static class Criar {
 
         @NotEmpty
@@ -69,6 +81,11 @@ public class CartaoCreditoRepresentation {
         @Min(1)
         @Max(31)
         private Integer diaFechamento;
+
+        @Size(max = 50)
+        private String bandeira;
+
+        private Boolean ativo;
 
         public String getNome() {
             return nome;
@@ -100,6 +117,22 @@ public class CartaoCreditoRepresentation {
 
         public void setDiaFechamento(final Integer diaFechamento) {
             this.diaFechamento = diaFechamento;
+        }
+
+        public String getBandeira() {
+            return bandeira;
+        }
+
+        public void setBandeira(final String bandeira) {
+            this.bandeira = bandeira;
+        }
+
+        public Boolean getAtivo() {
+            return ativo;
+        }
+
+        public void setAtivo(final Boolean ativo) {
+            this.ativo = ativo;
         }
     }
 

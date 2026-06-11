@@ -79,6 +79,14 @@ public class Categoria extends EntidadeBase {
         this.nome = nome;
     }
 
+    public void alterarTipo(final TipoMovimentacao tipo) {
+        this.tipo = tipo;
+    }
+
+    public void setAtivo(final Boolean ativo) {
+        this.ativo = ativo;
+    }
+
     public void desativar() {
         this.ativo = false;
     }

@@ -55,7 +55,7 @@ public class MovimentacaoService {
     @Transactional(readOnly = true)
     public Page<Movimentacao> listar(final Long espacoId, final Pageable pageable) {
         espacoFinanceiroService.buscarEspacoDoUsuario(espacoId);
-        return movimentacaoRepository.findByEspacoFinanceiroIdOrderByDtMovimentacaoDesc(espacoId, pageable);
+        return movimentacaoRepository.findByEspacoFinanceiroOrderByDtMovimentacaoDescTipoDescricao(espacoId, pageable);
     }
 
     @Transactional(readOnly = true)

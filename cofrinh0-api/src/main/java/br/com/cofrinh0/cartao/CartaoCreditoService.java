@@ -73,6 +73,8 @@ public class CartaoCreditoService {
         cartao.setLimite(representation.getLimite());
         cartao.setDiaVencimento(representation.getDiaVencimento());
         cartao.setDiaFechamento(representation.getDiaFechamento());
+        cartao.setBandeira(representation.getBandeira());
+        cartao.setAtivo(representation.getAtivo() != null ? representation.getAtivo() : true);
 
         return cartaoCreditoRepository.save(cartao);
     }

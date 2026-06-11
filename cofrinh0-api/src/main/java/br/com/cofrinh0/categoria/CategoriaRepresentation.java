@@ -69,12 +69,32 @@ public class CategoriaRepresentation {
         @Size(max = 100)
         private String nome;
 
+        private TipoMovimentacao tipo;
+
+        private Boolean ativo;
+
         public String getNome() {
             return nome;
         }
 
         public void setNome(final String nome) {
             this.nome = nome;
+        }
+
+        public TipoMovimentacao getTipo() {
+            return tipo;
+        }
+
+        public void setTipo(final TipoMovimentacao tipo) {
+            this.tipo = tipo;
+        }
+
+        public Boolean getAtivo() {
+            return ativo;
+        }
+
+        public void setAtivo(final Boolean ativo) {
+            this.ativo = ativo;
         }
     }
 }

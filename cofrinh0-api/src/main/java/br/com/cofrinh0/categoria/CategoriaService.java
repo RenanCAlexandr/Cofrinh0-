@@ -38,6 +38,8 @@ public class CategoriaService {
         espacoFinanceiroService.buscarEspacoDoUsuario(espacoId);
         final Categoria categoria = buscarCategoria(categoriaId);
         categoria.alterarNome(representation.getNome());
+        categoria.alterarTipo(representation.getTipo());
+        categoria.setAtivo(representation.getAtivo());
         return categoriaRepository.save(categoria);
     }
 
@@ -52,7 +54,7 @@ public class CategoriaService {
     @Transactional(readOnly = true)
     public List<Categoria> listar(final Long espacoId) {
         espacoFinanceiroService.buscarEspacoDoUsuario(espacoId);
-        return categoriaRepository.findByEspacoFinanceiroIdAndAtivoTrue(espacoId);
+        return categoriaRepository.findByEspacoFinanceiroIdAndAtivoTrueOrdered(espacoId);
     }
 
     private Categoria buscarCategoria(final Long categoriaId) {

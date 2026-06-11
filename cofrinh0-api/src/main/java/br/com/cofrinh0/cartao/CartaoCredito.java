@@ -49,6 +49,14 @@ public class CartaoCredito extends EntidadeBase {
     @Column(name = "dia_fechamento", nullable = false)
     private Integer diaFechamento;
 
+    @Size(max = 50)
+    @Column(name = "bandeira", length = 50)
+    private String bandeira;
+
+    @NotNull
+    @Column(name = "ativo", nullable = false)
+    private Boolean ativo;
+
     protected CartaoCredito() {
     }
 
@@ -58,6 +66,8 @@ public class CartaoCredito extends EntidadeBase {
         this.limite = builder.limite;
         this.diaVencimento = builder.diaVencimento;
         this.diaFechamento = builder.diaFechamento;
+        this.bandeira = builder.bandeira;
+        this.ativo = builder.ativo != null ? builder.ativo : true;
     }
 
     public Long getId() {
@@ -84,6 +94,14 @@ public class CartaoCredito extends EntidadeBase {
         return diaFechamento;
     }
 
+    public String getBandeira() {
+        return bandeira;
+    }
+
+    public Boolean getAtivo() {
+        return ativo;
+    }
+
     public void setNome(final String nome) {
         this.nome = nome;
     }
@@ -100,6 +118,14 @@ public class CartaoCredito extends EntidadeBase {
         this.diaFechamento = diaFechamento;
     }
 
+    public void setBandeira(final String bandeira) {
+        this.bandeira = bandeira;
+    }
+
+    public void setAtivo(final Boolean ativo) {
+        this.ativo = ativo;
+    }
+
     public static Builder builder() {
         return new Builder();
     }
@@ -111,6 +137,8 @@ public class CartaoCredito extends EntidadeBase {
         private BigDecimal limite;
         private Integer diaVencimento;
         private Integer diaFechamento;
+        private String bandeira;
+        private Boolean ativo;
 
         public Builder espacoFinanceiro(final EspacoFinanceiro espacoFinanceiro) {
             this.espacoFinanceiro = espacoFinanceiro;
@@ -134,6 +162,16 @@ public class CartaoCredito extends EntidadeBase {
 
         public Builder diaFechamento(final Integer diaFechamento) {
             this.diaFechamento = diaFechamento;
+            return this;
+        }
+
+        public Builder bandeira(final String bandeira) {
+            this.bandeira = bandeira;
+            return this;
+        }
+
+        public Builder ativo(final Boolean ativo) {
+            this.ativo = ativo;
             return this;
         }
 

@@ -14,6 +14,14 @@ public interface MovimentacaoRepository extends JpaRepository<Movimentacao, Long
     Page<Movimentacao> findByEspacoFinanceiroIdOrderByDtMovimentacaoDesc(Long espacoFinanceiroId, Pageable pageable);
 
     @Query("SELECT m FROM Movimentacao m WHERE m.espacoFinanceiro.id = :espacoId " +
+            "ORDER BY m.dtMovimentacao DESC, " +
+            "CASE WHEN m.tipo = 'ENTRADA' THEN 0 ELSE 1 END ASC, " +
+            "m.descricao ASC, m.responsavel.nome ASC")
+    Page<Movimentacao> findByEspacoFinanceiroOrderByDtMovimentacaoDescTipoDescricao(
+            @Param("espacoId") Long espacoId,
+            Pageable pageable);
+
+    @Query("SELECT m FROM Movimentacao m WHERE m.espacoFinanceiro.id = :espacoId " +
             "AND (:dtInicio IS NULL OR m.dtMovimentacao >= :dtInicio) " +
             "AND (:dtFim IS NULL OR m.dtMovimentacao <= :dtFim) " +
             "AND (:categoriaId IS NULL OR m.categoria.id = :categoriaId) " +
@@ -21,7 +29,9 @@ public interface MovimentacaoRepository extends JpaRepository<Movimentacao, Long
             "AND (:tipo IS NULL OR m.tipo = :tipo) " +
             "AND (:valorMinimo IS NULL OR m.valor >= :valorMinimo) " +
             "AND (:valorMaximo IS NULL OR m.valor <= :valorMaximo) " +
-            "ORDER BY m.dtMovimentacao DESC")
+            "ORDER BY m.dtMovimentacao DESC, " +
+            "CASE WHEN m.tipo = 'ENTRADA' THEN 0 ELSE 1 END ASC, " +
+            "m.descricao ASC, m.responsavel.nome ASC")
     Page<Movimentacao> buscarComFiltros(
             @Param("espacoId") Long espacoId,
             @Param("dtInicio") LocalDate dtInicio,

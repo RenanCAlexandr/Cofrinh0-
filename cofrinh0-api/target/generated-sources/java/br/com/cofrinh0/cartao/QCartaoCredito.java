@@ -5,7 +5,7 @@ import static com.querydsl.core.types.PathMetadataFactory.*;
 import com.querydsl.core.types.dsl.*;
 
 import com.querydsl.core.types.PathMetadata;
-import javax.annotation.Generated;
+import javax.annotation.processing.Generated;
 import com.querydsl.core.types.Path;
 import com.querydsl.core.types.dsl.PathInits;
 
@@ -24,6 +24,8 @@ public class QCartaoCredito extends EntityPathBase<CartaoCredito> {
 
     public final br.com.cofrinh0.comum.entidade.QEntidadeBase _super = new br.com.cofrinh0.comum.entidade.QEntidadeBase(this);
 
+    public final BooleanPath ativo = createBoolean("ativo");
+
     //inherited
     public final StringPath audAlteradoPor = _super.audAlteradoPor;
 
@@ -38,6 +40,8 @@ public class QCartaoCredito extends EntityPathBase<CartaoCredito> {
 
     //inherited
     public final NumberPath<Integer> audVersao = _super.audVersao;
+
+    public final StringPath bandeira = createString("bandeira");
 
     public final NumberPath<Integer> diaFechamento = createNumber("diaFechamento", Integer.class);
 
