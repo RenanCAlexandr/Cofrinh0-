@@ -41,6 +41,8 @@ public class QMovimentacao extends EntityPathBase<Movimentacao> {
 
     public final br.com.cofrinh0.categoria.QCategoria categoria;
 
+    public final br.com.cofrinh0.conta.QContaFinanceira contaFinanceira;
+
     public final StringPath descricao = createString("descricao");
 
     public final DatePath<java.time.LocalDate> dtMovimentacao = createDate("dtMovimentacao", java.time.LocalDate.class);
@@ -74,6 +76,7 @@ public class QMovimentacao extends EntityPathBase<Movimentacao> {
     public QMovimentacao(Class<? extends Movimentacao> type, PathMetadata metadata, PathInits inits) {
         super(type, metadata, inits);
         this.categoria = inits.isInitialized("categoria") ? new br.com.cofrinh0.categoria.QCategoria(forProperty("categoria"), inits.get("categoria")) : null;
+        this.contaFinanceira = inits.isInitialized("contaFinanceira") ? new br.com.cofrinh0.conta.QContaFinanceira(forProperty("contaFinanceira"), inits.get("contaFinanceira")) : null;
         this.espacoFinanceiro = inits.isInitialized("espacoFinanceiro") ? new br.com.cofrinh0.espacofinanceiro.QEspacoFinanceiro(forProperty("espacoFinanceiro"), inits.get("espacoFinanceiro")) : null;
         this.responsavel = inits.isInitialized("responsavel") ? new br.com.cofrinh0.usuario.QUsuario(forProperty("responsavel")) : null;
     }

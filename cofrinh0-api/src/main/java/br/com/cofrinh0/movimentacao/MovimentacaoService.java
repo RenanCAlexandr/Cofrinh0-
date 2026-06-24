@@ -5,6 +5,8 @@ import br.com.cofrinh0.categoria.Categoria;
 import br.com.cofrinh0.categoria.CategoriaRepository;
 import br.com.cofrinh0.comum.excecao.NegocioException;
 import br.com.cofrinh0.comum.excecao.RecursoNaoEncontradoException;
+import br.com.cofrinh0.conta.ContaFinanceira;
+import br.com.cofrinh0.conta.ContaFinanceiraRepository;
 import br.com.cofrinh0.espacofinanceiro.EspacoFinanceiro;
 import br.com.cofrinh0.espacofinanceiro.EspacoFinanceiroService;
 import br.com.cofrinh0.usuario.Usuario;
@@ -18,15 +20,18 @@ public class MovimentacaoService {
 
     private final MovimentacaoRepository movimentacaoRepository;
     private final CategoriaRepository categoriaRepository;
+    private final ContaFinanceiraRepository contaFinanceiraRepository;
     private final EspacoFinanceiroService espacoFinanceiroService;
     private final UsuarioAutenticadoUtil usuarioAutenticadoUtil;
 
     public MovimentacaoService(final MovimentacaoRepository movimentacaoRepository,
                                final CategoriaRepository categoriaRepository,
+                               final ContaFinanceiraRepository contaFinanceiraRepository,
                                final EspacoFinanceiroService espacoFinanceiroService,
                                final UsuarioAutenticadoUtil usuarioAutenticadoUtil) {
         this.movimentacaoRepository = movimentacaoRepository;
         this.categoriaRepository = categoriaRepository;
+        this.contaFinanceiraRepository = contaFinanceiraRepository;
         this.espacoFinanceiroService = espacoFinanceiroService;
         this.usuarioAutenticadoUtil = usuarioAutenticadoUtil;
     }
@@ -39,10 +44,24 @@ public class MovimentacaoService {
         final Categoria categoria = categoriaRepository.findById(representation.getCategoriaId())
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Categoria não encontrada"));
 
+        // ← NOVO: Validar conta financeira (obrigatória)
+        if (representation.getContaFinanceiraId() == null) {
+            throw new NegocioException("Conta financeira é obrigatória");
+        }
+
+        final ContaFinanceira conta = contaFinanceiraRepository.findById(representation.getContaFinanceiraId())
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Conta financeira não encontrada"));
+
+        // ← NOVO: Validar se conta pertence ao mesmo espaço
+        if (!conta.getEspacoFinanceiro().getId().equals(espacoId)) {
+            throw new NegocioException("Conta financeira não pertence ao espaço informado");
+        }
+
         final Movimentacao movimentacao = Movimentacao.builder()
                 .espacoFinanceiro(espaco)
                 .categoria(categoria)
                 .responsavel(responsavel)
+                .contaFinanceira(conta)  // ← NOVO
                 .valor(representation.getValor())
                 .tipo(representation.getTipo())
                 .dtMovimentacao(representation.getDtMovimentacao())

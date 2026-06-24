@@ -3,6 +3,7 @@ package br.com.cofrinh0.movimentacao;
 import br.com.cofrinh0.categoria.Categoria;
 import br.com.cofrinh0.comum.entidade.EntidadeBase;
 import br.com.cofrinh0.comum.entidade.EntityBuilder;
+import br.com.cofrinh0.conta.ContaFinanceira;
 import br.com.cofrinh0.espacofinanceiro.EspacoFinanceiro;
 import br.com.cofrinh0.usuario.Usuario;
 
@@ -43,6 +44,10 @@ public class Movimentacao extends EntidadeBase {
     @JoinColumn(name = "i_usuarios", nullable = false)
     private Usuario responsavel;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "i_contas_financeiras", nullable = false)
+    private ContaFinanceira contaFinanceira;
+
     @NotNull
     @Column(name = "valor", nullable = false, precision = 15, scale = 2)
     private BigDecimal valor;
@@ -66,6 +71,7 @@ public class Movimentacao extends EntidadeBase {
         this.espacoFinanceiro = builder.espacoFinanceiro;
         this.categoria = builder.categoria;
         this.responsavel = builder.responsavel;
+        this.contaFinanceira = builder.contaFinanceira;
         this.valor = builder.valor;
         this.tipo = builder.tipo;
         this.dtMovimentacao = builder.dtMovimentacao;
@@ -88,6 +94,10 @@ public class Movimentacao extends EntidadeBase {
         return responsavel;
     }
 
+    public ContaFinanceira getContaFinanceira() {
+        return contaFinanceira;
+    }
+
     public BigDecimal getValor() {
         return valor;
     }
@@ -106,6 +116,10 @@ public class Movimentacao extends EntidadeBase {
 
     public void setCategoria(final Categoria categoria) {
         this.categoria = categoria;
+    }
+
+    public void setContaFinanceira(final ContaFinanceira contaFinanceira) {
+        this.contaFinanceira = contaFinanceira;
     }
 
     public void setValor(final BigDecimal valor) {
@@ -133,6 +147,7 @@ public class Movimentacao extends EntidadeBase {
         private EspacoFinanceiro espacoFinanceiro;
         private Categoria categoria;
         private Usuario responsavel;
+        private ContaFinanceira contaFinanceira;
         private BigDecimal valor;
         private TipoMovimentacao tipo;
         private LocalDate dtMovimentacao;
@@ -150,6 +165,11 @@ public class Movimentacao extends EntidadeBase {
 
         public Builder responsavel(final Usuario responsavel) {
             this.responsavel = responsavel;
+            return this;
+        }
+
+        public Builder contaFinanceira(final ContaFinanceira contaFinanceira) {
+            this.contaFinanceira = contaFinanceira;
             return this;
         }
 

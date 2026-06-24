@@ -70,6 +70,9 @@ public class MovimentacaoRepresentation {
         private Long categoriaId;
 
         @NotNull
+        private Long contaFinanceiraId;
+
+        @NotNull
         @Positive
         private BigDecimal valor;
 
@@ -88,6 +91,14 @@ public class MovimentacaoRepresentation {
 
         public void setCategoriaId(final Long categoriaId) {
             this.categoriaId = categoriaId;
+        }
+
+        public Long getContaFinanceiraId() {
+            return contaFinanceiraId;
+        }
+
+        public void setContaFinanceiraId(final Long contaFinanceiraId) {
+            this.contaFinanceiraId = contaFinanceiraId;
         }
 
         public BigDecimal getValor() {
